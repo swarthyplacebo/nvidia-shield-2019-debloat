@@ -3,107 +3,93 @@
 # Tiers:    recommended (default on) | optional (asked, default no) | advanced (asked, default no)
 #           updates (only with --freeze-updates / the explicit question) | protected (never touched)
 # Everything is DISABLED (pm disable-user), never uninstalled, so it can be undone.
-# Sources: [CYT-pro] / [CYT-tube] = CleanYourTV lists for the 2019 Pro and 2019 tube, both tested on
-#          SHIELD Experience 9.2.4 (github.com/Gathin23/cleanyourtv, MIT);
-#          [MB] = matbanik's agent-safe Shield gist; [maint] = this repo's maintainer, no second source.
+# Sources:  [FL] = Emil Florisse, https://florisse.nl/shield-debloat/
+#           [DD] = Diego Derksen, https://diegoderksen.nl/blog/Nvidia-Shield-Debloating/
+#           [MB] = matbanik's Shield gist, https://gist.github.com/matbanik/7b2945ebefe21435df622752477976ad
+#           The guides remove (uninstall) every package they list; which tier a package lands in here is this repo's judgment.
 
 @recommended|telemetry|NVIDIA and Google telemetry, feedback and diagnostics
-@recommended|promos|Promo screens, partner auto-installs and factory-test apps
-@recommended|gaming|Leftover NVIDIA gaming apps (GameStream closed in 2023)
+@recommended|promos|Promo screens, partner auto-installs and beta/registration prompts
+@recommended|gaming|GeForce NOW store app
 @recommended|preloaded|Preloaded apps almost nobody uses
-@optional|screensaver|Ambient-mode screensaver (Backdrop). Pick another screensaver first: Settings > Device Preferences > Screen saver
+@optional|screensaver|Screensavers (Backdrop ambient mode and the Colors screensaver). Pick or lose them knowingly: Settings > Device Preferences > Screen saver
 @optional|livetv|Live Channels. Keep it if you use a network TV tuner such as HDHomeRun
-@optional|filesharing|SHIELD as a file server (SMB share and NAS)
 @optional|tidy|Idle system stubs. Saves no memory; tidiness only
 @optional|keyboards|Korean and Chinese keyboards
-@optional|googleextras|Calendar sync, cloud backup transport, bug-report sender, old launcher recommendations
-@optional|assistant|Google Assistant and on-device speech. The mic button stops working; most people keep these
+@optional|googleextras|Calendar sync and provider, cloud backup transport, bug-report sender, old launcher recommendations, framework stubs
+@optional|assistant|Google Assistant, on-device speech and text-to-speech. The mic button may stop working and TalkBack may go quiet; most people keep these
+@optional|apps|Apps you may not use: Plex Media Server, Netflix, Prime Video, YouTube Music, Play Games
 @advanced|controller-hooks|Maps an Xbox controller Guide button to Home
-@advanced|nvidia-helpers|NVIDIA background helpers (proxy, customize, beta, hotword setup, benchmark blocker, overlay)
+@advanced|nvidia-helpers|NVIDIA background helpers whose job is not documented in the guides (proxy, customize, hotword setup, benchmark blocker, logging, analyser, app selector, Alexa/Google Home control)
 @updates|freeze|NVIDIA firmware updater: SHIELD Experience updates AND NVIDIA security patches stop until you undo this
 
-recommended|telemetry|com.nvidia.stats|anonymous usage statistics [CYT-pro]
-recommended|telemetry|com.nvidia.feedback|crash reports and the send-feedback form [CYT-pro]
-recommended|telemetry|com.nvidia.diagtools|log collector; re-enable if NVIDIA support asks for logs [CYT-pro]
-recommended|telemetry|com.google.android.feedback|Google feedback [CYT-pro]
-recommended|telemetry|com.nvidia.developerwidget|developer widget service [CYT-tube]
-recommended|telemetry|com.nvidia.tegraprofiler.security|Tegra profiler permissions [CYT-tube]
-recommended|promos|android.autoinstalls.config.nvidia|Play auto-installs of partner apps [CYT-pro]
-recommended|promos|com.nvidia.shield.welcome|first-run promo [CYT-tube]
-recommended|promos|com.nvidia.factorybundling|accessory bundle offers [CYT-tube]
-recommended|promos|com.nvidia.shield.beta|beta programme [CYT-tube]
-recommended|promos|com.nvidia.shieldbeta|beta programme [CYT-tube]
-recommended|promos|com.nvidia.shield.registration|product registration [CYT-tube]
-recommended|promos|com.nvidia.factorysyschecker|factory test [CYT-tube]
-recommended|promos|com.nvidia.factory|factory test mode [CYT-tube]
-recommended|promos|com.nvidia.inputviewer|input test viewer [CYT-tube]
-recommended|promos|com.google.android.partnersetup|partner setup [CYT-tube, already off on that unit]
-recommended|gaming|com.nvidia.nvgamecast|GameStream receiver; Moonlight and Sunshine do not use it [CYT-pro]
-recommended|gaming|com.nvidia.tegrazone3|NVIDIA Games app and row; GeForce NOW is a separate app [CYT-pro]
-recommended|preloaded|com.android.gallery3d|legacy photo viewer [CYT-pro]
-recommended|preloaded|com.android.printspooler|printing [CYT-pro]
-recommended|preloaded|com.google.android.videos|Google TV / Play Movies store app [CYT-tube]
-recommended|preloaded|com.google.android.apps.nbu.smartconnect.tv|Google data-saver VPN [CYT-tube]
+recommended|telemetry|com.nvidia.stats|anonymous usage statistics [FL, DD]
+recommended|telemetry|com.nvidia.feedback|crash reports and the send-feedback form [FL, DD]
+recommended|telemetry|com.nvidia.diagtools|log collector; re-enable if NVIDIA support asks for logs [FL, DD]
+recommended|telemetry|com.google.android.feedback|Google feedback [FL, DD]
+recommended|telemetry|com.android.feedback|Android feedback [FL, DD]
+recommended|telemetry|com.nvidia.developerwidget|developer widget service [FL, DD]
+recommended|promos|android.autoinstalls.config.nvidia|Play auto-installs of partner apps [FL, DD]
+recommended|promos|com.nvidia.factorybundling|accessory bundle offers [FL, DD]
+recommended|promos|com.nvidia.shieldbeta|beta programme [FL, DD]
+recommended|promos|com.nvidia.shield.registration|product registration [FL, DD]
+recommended|promos|com.google.android.partnersetup|partner setup [FL, DD]
+recommended|gaming|com.nvidia.tegrazone3|NVIDIA GeForce NOW app for SHIELD [DD]
+recommended|preloaded|com.android.gallery3d|legacy photo viewer [FL, DD]
+recommended|preloaded|com.android.printspooler|printing [FL, DD]
+recommended|preloaded|com.google.android.videos|Google TV / Play Movies store app [FL, DD]
 
-optional|screensaver|com.google.android.backdrop|Ambient mode [CYT-pro, CYT-tube]
-optional|livetv|com.google.android.tv|Live Channels [CYT-tube]
-optional|filesharing|com.nvidia.shield.nas|SHIELD as network storage [CYT-tube]
-optional|filesharing|com.nvidia.shield.smbserver|file sharing over the local network [CYT-pro, CYT-tube]
-optional|filesharing|com.nvidia.shield.smbauth|SMB share authentication [CYT-tube]
-optional|tidy|com.android.dynsystem|Dynamic System Updates (GSI loader) [CYT-tube]
-optional|tidy|com.android.hotspot2.osulogin|Passpoint hotspot sign-in [CYT-tube]
-optional|tidy|com.android.bluetoothmidiservice|Bluetooth MIDI [CYT-tube]
-optional|tidy|com.android.cts.ctsshim|CTS test shim [CYT-tube]
-optional|tidy|com.android.cts.priv.ctsshim|CTS test shim [CYT-tube]
-optional|tidy|com.google.android.onetimeinitializer|runs once at first boot [CYT-tube]
-optional|tidy|com.android.wallpaperbackup|wallpaper backup agent [CYT-tube]
-optional|keyboards|com.google.android.inputmethod.korean|Korean keyboard [maint]
-optional|keyboards|com.google.android.inputmethod.pinyin|Chinese pinyin keyboard [maint]
-optional|keyboards|com.google.android.apps.inputmethod.zhuyin|Chinese zhuyin keyboard [maint]
-optional|googleextras|com.google.android.syncadapters.calendar|Google calendar sync [maint]
-optional|googleextras|com.google.android.backuptransport|Google cloud backup and restore; they stop working [maint]
-optional|googleextras|com.google.android.tv.bugreportsender|bug-report sender [maint]
-optional|googleextras|com.google.android.leanbacklauncher.recommendations|old launcher recommendations [maint]
-optional|assistant|com.google.android.katniss|Google Assistant [CYT-pro]
-optional|assistant|com.google.android.speech.pumpkin|on-device speech; also breaks in-app mic buttons [CYT-pro, MB]
+optional|screensaver|com.google.android.backdrop|Ambient mode [FL, DD]
+optional|screensaver|com.android.dreams.basic|Colors screensaver [FL, DD]
+optional|livetv|com.google.android.tv|Live Channels [FL, DD]
+optional|tidy|com.android.cts.priv.ctsshim|CTS test shim [FL, DD]
+optional|tidy|com.android.cts.ctsshim|CTS test shim [FL, DD]
+optional|keyboards|com.google.android.inputmethod.korean|Korean keyboard [FL, DD]
+optional|keyboards|com.google.android.inputmethod.pinyin|Chinese pinyin keyboard [FL, DD]
+optional|keyboards|com.google.android.apps.inputmethod.zhuyin|Chinese zhuyin keyboard [FL, DD]
+optional|googleextras|com.google.android.syncadapters.calendar|Google calendar sync [FL, DD]
+optional|googleextras|com.android.providers.calendar|calendar provider [FL, DD]
+optional|googleextras|com.google.android.backuptransport|Google cloud backup and restore stop working [FL, DD]
+optional|googleextras|com.google.android.tv.bugreportsender|bug-report sender [FL, DD]
+optional|googleextras|com.google.android.tv.frameworkpackagestubs|framework package stubs [FL, DD]
+optional|googleextras|com.google.android.leanbacklauncher.recommendations|old launcher recommendations [FL, DD]
+optional|assistant|com.google.android.katniss|Google Assistant [FL]
+optional|assistant|com.google.android.speech.pumpkin|on-device speech; the mic button may stop working [FL, DD]
+optional|assistant|com.google.android.tts|text-to-speech [FL, DD]
+optional|apps|com.plexapp.mediaserver.smb|Plex Media Server [FL, DD]
+optional|apps|com.netflix.ninja|Netflix [FL, DD]
+optional|apps|com.amazon.amazonvideo.livingroom|Prime Video, Play Store copy [FL, DD]
+optional|apps|com.amazon.amazonvideo.livingroom.nvidia|Prime Video, system copy [FL, DD]
+optional|apps|com.google.android.youtube.tvmusic|YouTube Music [FL, DD]
+optional|apps|com.google.android.play.games|Google Play Games [FL, DD]
 
-advanced|controller-hooks|com.nvidia.shieldtech.hooks|Guide button to Home; Better xCloud disables it to fix remapping [CYT-pro]
-advanced|nvidia-helpers|com.nvidia.shieldtech.proxy|[CYT-pro]
-advanced|nvidia-helpers|com.nvidia.shield.nvcustomize|[CYT-pro]
-advanced|nvidia-helpers|com.nvidia.hotwordsetup|hotword setup [CYT-pro]
-advanced|nvidia-helpers|com.nvidia.benchmarkblocker|[CYT-pro, CYT-tube]
-advanced|nvidia-helpers|com.nvidia.osc|NVIDIA in-game overlay [CYT-pro]
+advanced|controller-hooks|com.nvidia.shieldtech.hooks|Guide button to Home; Better xCloud also disables it to fix remapping [FL, DD]
+advanced|nvidia-helpers|com.nvidia.shieldtech.proxy|[FL, DD]
+advanced|nvidia-helpers|com.nvidia.shield.nvcustomize|[FL, DD]
+advanced|nvidia-helpers|com.nvidia.hotwordsetup|hotword setup [FL, DD]
+advanced|nvidia-helpers|com.nvidia.benchmarkblocker|[FL, DD]
+advanced|nvidia-helpers|com.nvidia.enhancedlogging|[FL, DD]
+advanced|nvidia-helpers|com.nvidia.SHIELD.Platform.Analyser|[FL, DD]
+advanced|nvidia-helpers|com.nvidia.shield.remotediagnostic|[FL, DD]
+advanced|nvidia-helpers|com.nvidia.ocs|[FL, DD]
+advanced|nvidia-helpers|com.nvidia.NvAccSt|[FL, DD]
+advanced|nvidia-helpers|com.nvidia.shield.appselector|[FL, DD]
+advanced|nvidia-helpers|com.nvidia.shield.ask|Alexa / Google Home control [FL, DD]
 
-updates|freeze|com.nvidia.ota|firmware updater; off by owner choice on one tested unit, on by default elsewhere [CYT-pro, CYT-tube]
-updates|freeze|com.nvidia.NvCPLUpdater|control-panel updater, goes with the one above [CYT-pro, CYT-tube]
-updates|freeze|com.nvidia.KeyComboOta|OTA key combo, goes with the one above [CYT-tube]
+updates|freeze|com.nvidia.ota|firmware updater [FL, DD]
+updates|freeze|com.nvidia.NvCPLUpdater|control-panel updater, goes with the one above [FL, DD]
 
-# Never touched. Disabling or removing these has soft-bricked Shields or broken the remote, casting, Play, Bluetooth or Home.
-# com.google.android.tvrecommendations: disabled, the SHIELD phone-remote app fails every key at boot (CleanYourTV bisect).
-# com.nvidia.shield.remote.server and com.nvidia.beyonder.server are that phone-remote input service.
-protected|never|com.google.android.gms|Google Play services [MB, CYT]
-protected|never|com.google.android.gsf|Google services framework [maint]
-protected|never|com.android.vending|Play Store [maint]
-protected|never|com.google.android.apps.mediashell|Chromecast built-in [MB]
-protected|never|com.google.android.tvlauncher|stock Home; only swap it with a replacement launcher installed first [MB, CYT]
-protected|never|com.google.android.tvrecommendations|see note above [CYT]
-protected|never|com.google.android.tv.remote.service|Google TV remote service [CYT]
-protected|never|com.google.android.tungsten.setupwraith|setup wizard [CYT]
-protected|never|com.android.keychain|certificate store [CYT]
-protected|never|com.android.se|secure element [CYT]
-protected|never|com.android.providers.tv|Watch Next and Live Channels data [CYT]
-protected|never|com.android.providers.contacts|contacts provider [maint]
-protected|never|com.android.tv.settings|Settings [CYT]
-protected|never|com.nvidia.shield.remote.server|SHIELD phone-remote input service [CYT]
-protected|never|com.nvidia.beyonder.server|SHIELD phone-remote input service [CYT]
-protected|never|com.nvidia.blakepairing|remote and controller pairing [CYT]
-protected|never|com.nvidia.shieldtech.accessoryui|controller and accessory UI [CYT]
-protected|never|com.nvidia.ControllerMapper|controllers [CYT]
-protected|never|com.nvidia.remotelocator|remote [CYT]
-protected|never|com.nvidia.irtuner|remote [CYT]
-protected|never|com.nvidia.NvCPLSvc|display and AI upscaling [CYT]
-protected|never|com.nvidia.nvaudiosvc|audio [CYT]
-protected|never|com.nvidia.avsync|audio and video sync [CYT]
-protected|never|com.dolby.android.audio.service|Dolby audio [CYT]
-protected|never|com.nvidia.shieldservice|SHIELD core service [CYT]
-protected|never|com.nvidia.packagemanagerservice|SHIELD package service [CYT]
+# Never touched by this tool, even if a list names them. The guides above remove several of these; community reports,
+# matbanik's included, tie that kind of removal to breakage (phone remote, casting, Play, Home), and a disabled
+# package is easy to undo while a removed one is not.
+protected|never|com.google.android.gms|Google Play services [FL batch removes it; MB: never]
+protected|never|com.android.vending|Play Store [FL batch removes it]
+protected|never|com.google.android.apps.mediashell|Chromecast built-in [MB: never]
+protected|never|com.google.android.tvlauncher|stock Home; swap launchers by hand, with the replacement installed first [FL, DD]
+protected|never|com.google.android.leanbacklauncher|old stock Home [FL, DD]
+protected|never|com.google.android.tvrecommendations|risk of breaking the SHIELD phone-remote app [FL, DD remove it]
+protected|never|com.nvidia.shield.remote.server|SHIELD phone-remote input service [FL, DD remove it]
+protected|never|com.nvidia.beyonder.server|SHIELD phone-remote input service [FL, DD remove it]
+protected|never|com.android.keychain|certificate store [FL, DD remove it]
+protected|never|com.android.se|secure element [FL, DD remove it]
+protected|never|com.android.providers.contacts|contacts provider [FL, DD remove it]
