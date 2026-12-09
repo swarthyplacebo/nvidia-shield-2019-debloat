@@ -40,7 +40,7 @@ Every run saves a package backup and a change record in `backups/`. If Home stop
 
 ## Status
 
-The script logic is tested against a simulated Shield in CI on every push and weekly (PowerShell 5.1 and 7, bash). The package names come from the two guides below. **Hardware reports are welcome:** open an issue with your model, build, and what broke or didn't.
+The script logic is tested against a simulated Shield in CI on every push and weekly (PowerShell 5.1 and 7, bash). The package names come from the two guides below. On real hardware: connect, dry run and `--repair` have run on one SHIELD TV Pro (2019) on Android 9 (SHIELD Experience 8.x) with a custom launcher as Home. That Shield was already debloated, so the apply step has only been tested in the simulator. **Hardware reports are welcome:** open an issue with your model, build, and what broke or didn't.
 
 ## Credits
 

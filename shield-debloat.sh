@@ -164,14 +164,16 @@ sets() {
 
 health_check() { # $1 = 1 to offer repair
   sets
-  local off="" gone="" p
-  while IFS= read -r p; do
-    [ -n "$p" ] || continue
+  local off="" gone="" p i stock=""
+  # Stock launchers are protected from this tool, but a disabled one is normal when a custom launcher is Home: report, never re-enable.
+  for i in "${!P_PKG[@]}"; do
+    [ "${P_TIER[$i]}" = protected ] || continue
+    p="${P_PKG[$i]}"
+    if [ "${P_GROUP[$i]}" = launcher ]; then in_set "$DISABLED" "$p" && stock="$stock $p"; continue; fi
     in_set "$DISABLED" "$p" && off="$off $p"
     in_set "$HIDDEN" "$p" && gone="$gone $p"
-  done <<EOF
-$(pkgs_where protected)
-EOF
+  done
+  [ -n "$stock" ] && say "${C_D}  Stock launcher is off (fine while another Home app is installed; left as is):$stock${C_0}"
   if [ -z "$off$gone" ]; then say "${C_G}  Protected packages: none are switched off or removed.${C_0}"; return; fi
   [ -n "$off" ] && say "${C_Y}  Protected packages switched off:$off${C_0}"
   [ -n "$gone" ] && say "${C_Y}  Protected packages removed earlier (pm uninstall --user 0):$gone${C_0}"
@@ -260,10 +262,13 @@ case "$MODE" in
   repair)
     head_ "Repair: bring back protected and updater packages"
     health_check 1; sets
-    for p in $(pkgs_where updates); do
-      if in_set "$HIDDEN" "$p"; then S cmd package install-existing --user 0 "$p" | grep -q 'installed for user' && say "${C_G}  brought back $p${C_0}"
-      elif in_set "$DISABLED" "$p"; then say "  enable $p: $(S pm enable --user 0 "$p" | tr '\n' ' ')"; fi
-    done
+    upd=""; for p in $(pkgs_where updates); do { in_set "$HIDDEN" "$p" || in_set "$DISABLED" "$p"; } && upd="$upd $p"; done
+    if [ -n "$upd" ] && ask "  NVIDIA firmware updater is off or removed. Bring it back? (This turns firmware updates and security patches back on.)" n; then
+      for p in $upd; do
+        if in_set "$HIDDEN" "$p"; then S cmd package install-existing --user 0 "$p" | grep -q 'installed for user' && say "${C_G}  brought back $p${C_0}"
+        else say "  enable $p: $(S pm enable --user 0 "$p" | tr '\n' ' ')"; fi
+      done
+    fi
     exit 0 ;;
 esac
 

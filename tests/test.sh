@@ -47,5 +47,14 @@ echo com.android.keychain > "$MOCK_DIR/disabled.txt"
 out="$(run)"
 echo "$out" | grep -q 'enable com.android.keychain' && ok "health check re-enables a protected package" || bad "health check enable"
 
+fresh; run --dry-run >/dev/null; echo com.google.android.tvlauncher > "$MOCK_DIR/disabled.txt"
+run >/dev/null
+has com.google.android.tvlauncher && ok "disabled stock launcher is not re-enabled (custom Home)" || bad "stock launcher re-enabled"
+
+fresh; run --dry-run >/dev/null
+grep -vxF com.nvidia.ota "$MOCK_DIR/installed.txt" > "$MOCK_DIR/i"; mv "$MOCK_DIR/i" "$MOCK_DIR/installed.txt"; echo com.nvidia.ota > "$MOCK_DIR/hidden.txt"
+run --repair >/dev/null
+grep -qxF com.nvidia.ota "$MOCK_DIR/installed.txt" && bad "--repair brought the updater back without asking" || ok "--repair leaves the updater alone unless asked"
+
 [ "$fail" = 0 ] && echo "ALL PASSED" || echo "FAILURES"
 exit "$fail"

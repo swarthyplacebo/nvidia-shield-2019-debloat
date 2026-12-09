@@ -180,7 +180,10 @@ function Safe-Name([string]$s) { return ($s -replace '[^A-Za-z0-9]', '_') }
 
 function Health-Check([bool]$offerRepair) {
   Sets
-  $prot = @($script:Pkgs | Where-Object { $_.Tier -eq 'protected' })
+  $prot = @($script:Pkgs | Where-Object { $_.Tier -eq 'protected' -and $_.Group -ne 'launcher' })
+  # Stock launchers are protected from this tool, but a disabled one is normal when a custom launcher is Home: report, never re-enable.
+  $stock = @($script:Pkgs | Where-Object { $_.Group -eq 'launcher' -and $script:Disabled -contains $_.Pkg })
+  if ($stock.Count) { Say ('  Stock launcher is off (fine while another Home app is installed; left as is): ' + (($stock | ForEach-Object { $_.Pkg }) -join ', ')) DarkGray }
   $off = @($prot | Where-Object { $script:Disabled -contains $_.Pkg })
   $gone = @($prot | Where-Object { $script:Hidden -contains $_.Pkg })
   if ($off.Count -eq 0 -and $gone.Count -eq 0) { Say '  Protected packages: none are switched off or removed.' Green; return }
@@ -284,10 +287,13 @@ if ($Repair) {
   Head 'Repair: bring back protected and updater packages'
   Health-Check $true
   Sets
-  $upd = @($script:Pkgs | Where-Object { $_.Tier -eq 'updates' -and $script:Hidden -contains $_.Pkg })
-  foreach ($p in $upd) { $r = Shell @('cmd', 'package', 'install-existing', '--user', '0', $p.Pkg); if ($r -match 'installed for user') { Say "  brought back $($p.Pkg)" Green } }
-  $upd2 = @($script:Pkgs | Where-Object { $_.Tier -eq 'updates' -and $script:Disabled -contains $_.Pkg })
-  foreach ($p in $upd2) { Say ("  enable $($p.Pkg): " + ((Shell @('pm', 'enable', '--user', '0', $p.Pkg)) -replace '\s+', ' ')) }
+  $upd = @($script:Pkgs | Where-Object { $_.Tier -eq 'updates' -and ($script:Hidden -contains $_.Pkg -or $script:Disabled -contains $_.Pkg) })
+  if ($upd.Count -and (Ask '  NVIDIA firmware updater is off or removed. Bring it back? (This turns firmware updates and security patches back on.)' $false)) {
+    foreach ($p in $upd) {
+      if ($script:Hidden -contains $p.Pkg) { $r = Shell @('cmd', 'package', 'install-existing', '--user', '0', $p.Pkg); if ($r -match 'installed for user') { Say "  brought back $($p.Pkg)" Green } }
+      else { Say ("  enable $($p.Pkg): " + ((Shell @('pm', 'enable', '--user', '0', $p.Pkg)) -replace '\s+', ' ')) }
+    }
+  }
   exit 0
 }
 
