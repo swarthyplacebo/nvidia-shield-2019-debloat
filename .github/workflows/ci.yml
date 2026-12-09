@@ -1,0 +1,19 @@
+name: ci
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '17 11 * * 1'   # weekly: catches rot in the list lint and the scripts even when nobody pushes
+permissions:
+  contents: read
+jobs:
+  bash:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tests/test.sh
+  powershell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pwsh -NoProfile -File tests/test.ps1
